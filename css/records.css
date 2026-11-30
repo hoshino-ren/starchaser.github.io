@@ -9,6 +9,26 @@
     padding-bottom: 100px;
 }
 
+.return-archives {
+    color: var(--text-secondary);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    transition: color 0.2s ease;
+    white-space: nowrap;
+    margin-left: auto;
+}
+
+.return-archives:hover {
+    color: var(--accent);
+}
+
+@media (max-width: 700px) {
+    .return-archives {
+        font-size: 0.6rem;
+    }
+}
 
 /* =========================================
    INTRODUCTION
@@ -728,5 +748,215 @@
 
     .records-note {
         padding: 20px;
+    }
+}
+
+/* BOOK CATALOGUE */
+
+.books-section {
+    padding: 70px 0 100px;
+}
+
+.books-heading {
+    margin-bottom: 42px;
+}
+
+.books-heading h1 {
+    margin-top: 10px;
+    color: var(--text);
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+}
+
+.books-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.book-card {
+    display: grid;
+    grid-template-columns: minmax(130px, 0.75fr) minmax(0, 1.5fr);
+    gap: 24px;
+    align-items: start;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    transition: border-color 0.2s ease;
+}
+
+.book-card:hover {
+    border-color: var(--accent);
+}
+
+.book-cover {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    aspect-ratio: 2 / 3;
+    min-width: 0;
+    overflow: hidden;
+    padding: 18px 14px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.book-cover::after {
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    content: "";
+    pointer-events: none;
+}
+
+.book-number {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--text-secondary);
+}
+
+.book-cover h2 {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    font-size: clamp(1.05rem, 1.7vw, 1.6rem);
+    line-height: 1.1;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* Temporary cover variations */
+
+.book-cover-01 {
+    background: linear-gradient(145deg, #171326, #514078);
+    color: #fff;
+}
+
+.book-cover-02 {
+    background: linear-gradient(145deg, #25252b, #625d69);
+    color: #fff;
+}
+
+.book-cover-03 {
+    background: linear-gradient(145deg, #171b29, #3c5878);
+    color: #fff;
+}
+
+.book-cover-04 {
+    background: linear-gradient(145deg, #151b20, #31515a);
+    color: #fff;
+}
+
+.book-cover-05 {
+    background: linear-gradient(145deg, #4a1527, #a8445e);
+    color: #fff;
+}
+
+.book-cover-06 {
+    background: linear-gradient(145deg, #253b40, #81969a);
+    color: #fff;
+}
+
+.book-cover-07 {
+    background: linear-gradient(145deg, #302447, #78619a);
+    color: #fff;
+}
+
+.book-cover-08 {
+    background: linear-gradient(145deg, #24233a, #665b85);
+    color: #fff;
+}
+
+.book-cover-09 {
+    background: linear-gradient(145deg, #29232b, #76504d);
+    color: #fff;
+}
+
+.book-cover-10 {
+    background: linear-gradient(145deg, #222831, #59636d);
+    color: #fff;
+}
+
+.book-cover-11 {
+    background: linear-gradient(145deg, #191b20, #49434b);
+    color: #fff;
+}
+
+.book-cover-12 {
+    background: linear-gradient(145deg, #17131d, #35233b);
+    color: #fff;
+}
+
+.book-information {
+    min-width: 0;
+}
+
+.book-information p {
+    margin: 0 0 14px;
+    color: var(--text-secondary);
+    font-size: 0.86rem;
+    line-height: 1.75;
+}
+
+.book-information p:last-child {
+    margin-bottom: 0;
+}
+
+/* Book 12 intentionally has no synopsis */
+
+.book-card-special .book-cover h2 {
+    font-size: clamp(1rem, 1.5vw, 1.35rem);
+}
+
+.book-information-empty {
+    min-height: 1px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+    .books-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .book-card {
+        grid-template-columns: minmax(140px, 0.45fr) minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .books-section {
+        padding: 45px 0 70px;
+    }
+
+    .book-card {
+        grid-template-columns: 110px minmax(0, 1fr);
+        gap: 16px;
+        padding: 14px;
+    }
+
+    .book-cover {
+        padding: 12px 10px;
+    }
+
+    .book-information p {
+        font-size: 0.8rem;
+        line-height: 1.65;
+    }
+}
+
+@media (max-width: 380px) {
+    .book-card {
+        grid-template-columns: 1fr;
+    }
+
+    .book-cover {
+        width: 150px;
     }
 }
