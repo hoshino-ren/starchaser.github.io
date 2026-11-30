@@ -1,0 +1,649 @@
+
+/* =========================================
+   PERSONNEL DIRECTORY
+========================================= */
+
+.personnel-page {
+    width: min(1200px, 90%);
+    margin: 0 auto;
+    padding-bottom: 100px;
+}
+
+
+/* =========================================
+   INTRODUCTION
+========================================= */
+
+.personnel-intro {
+    padding: 100px 0 65px;
+    border-bottom: 1px solid var(--border);
+}
+
+.section-label {
+    color: var(--accent);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    margin-bottom: 18px;
+}
+
+.personnel-intro h1 {
+    font-size: clamp(2.6rem, 6vw, 5rem);
+    line-height: 1;
+    letter-spacing: -0.055em;
+    margin: 0 0 25px;
+}
+
+.intro-description {
+    max-width: 720px;
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+.intro-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 35px;
+    margin-top: 45px;
+    color: var(--text-secondary);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+
+/* =========================================
+   GENERAL SECTIONS
+========================================= */
+
+.personnel-section {
+    padding: 75px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 40px;
+    margin-bottom: 35px;
+}
+
+.section-heading h2 {
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    letter-spacing: -0.04em;
+    margin: 0;
+}
+
+.section-heading > p {
+    max-width: 400px;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.7;
+    margin: 0;
+}
+
+
+/* =========================================
+   EXECUTIVE PERSONNEL CARDS
+========================================= */
+
+.personnel-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.personnel-card {
+    display: grid;
+    grid-template-columns: 155px minmax(0, 1fr);
+    position: relative;
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.personnel-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+}
+
+.personnel-card-top {
+    position: absolute;
+    z-index: 1;
+    top: 15px;
+    left: 15px;
+    right: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    pointer-events: none;
+}
+
+.record-type,
+.record-status {
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.record-type {
+    color: var(--text-secondary);
+}
+
+.record-status {
+    color: var(--accent);
+}
+
+.record-status.pending {
+    color: var(--text-secondary);
+}
+
+.portrait-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 235px;
+    background:
+        linear-gradient(145deg, transparent 48%, var(--border) 49%, transparent 50%),
+        linear-gradient(35deg, transparent 48%, var(--border) 49%, transparent 50%),
+        var(--background);
+    border-right: 1px solid var(--border);
+    color: var(--accent);
+}
+
+.portrait-placeholder > span {
+    font-size: 3.5rem;
+    font-weight: 700;
+    letter-spacing: -0.08em;
+    opacity: 0.8;
+}
+
+.portrait-placeholder small {
+    color: var(--text-secondary);
+    font-size: 0.5rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-align: center;
+}
+
+.personnel-card-content {
+    display: flex;
+    flex-direction: column;
+    padding: 65px 22px 22px;
+    min-width: 0;
+}
+
+.personnel-role {
+    color: var(--accent);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+.personnel-card-content h3 {
+    margin: 9px 0 12px;
+    font-size: 1.35rem;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+}
+
+.personnel-summary {
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    line-height: 1.7;
+    margin: 0 0 20px;
+}
+
+.personnel-details {
+    display: grid;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+}
+
+.personnel-details div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.personnel-details span {
+    color: var(--text-secondary);
+    font-size: 0.57rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+.personnel-details strong {
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.record-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.record-link:hover {
+    color: var(--accent);
+}
+
+.record-link span {
+    color: var(--accent);
+    font-size: 1rem;
+}
+
+.record-unavailable {
+    display: block;
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+}
+
+
+/* =========================================
+   DIVISION DIRECTOR LIST
+========================================= */
+
+.director-list {
+    border-top: 1px solid var(--border);
+}
+
+.director-entry {
+    display: grid;
+    grid-template-columns: 55px minmax(0, 1fr) 200px;
+    align-items: center;
+    gap: 20px;
+    padding: 23px 15px;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.2s ease;
+}
+
+.director-entry:hover {
+    background: var(--surface);
+}
+
+.director-number {
+    color: var(--accent);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+}
+
+.director-info span {
+    color: var(--text-secondary);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.director-info h3 {
+    margin: 6px 0 0;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.director-appointment {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.director-appointment span {
+    color: var(--text-secondary);
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.director-appointment strong {
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.director-known {
+    grid-template-columns: 55px minmax(0, 1fr) 180px 105px;
+    background: var(--surface);
+}
+
+.director-known .director-info h3 {
+    color: var(--accent);
+}
+
+.director-view {
+    color: var(--accent);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-decoration: none;
+}
+
+.director-view:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   FEATURED PERSONNEL RECORD
+========================================= */
+
+.full-personnel-record {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.75fr) minmax(0, 1.5fr);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    scroll-margin-top: 100px;
+}
+
+.record-portrait {
+    padding: 25px;
+    border-right: 1px solid var(--border);
+}
+
+.record-portrait .portrait-placeholder {
+    height: 100%;
+    min-height: 330px;
+    border: 1px solid var(--border);
+}
+
+.full-record-content {
+    padding: 45px;
+}
+
+.record-overline {
+    color: var(--accent);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+.full-record-content h3 {
+    margin: 15px 0 5px;
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: -0.055em;
+}
+
+.full-record-role {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.full-record-content > p {
+    max-width: 650px;
+    margin: 30px 0;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.85;
+}
+
+.record-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.record-facts div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.record-facts span {
+    color: var(--text-secondary);
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.record-facts strong {
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.record-note {
+    margin-top: 20px;
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   HISTORICAL PERSONNEL
+========================================= */
+
+.historical-personnel-card {
+    display: grid;
+    grid-template-columns: 170px minmax(0, 1fr);
+    gap: 35px;
+    padding: 35px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+}
+
+.historical-monogram {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 170px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    color: var(--accent);
+    font-size: 3.5rem;
+    font-weight: 700;
+    letter-spacing: -0.08em;
+}
+
+.historical-personnel-content h3 {
+    margin: 9px 0 15px;
+    font-size: 1.8rem;
+    letter-spacing: -0.04em;
+}
+
+.historical-personnel-content > p {
+    max-width: 750px;
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    line-height: 1.8;
+}
+
+.historical-record-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 25px;
+    margin-top: 25px;
+    padding-top: 17px;
+    border-top: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+
+/* =========================================
+   DIRECTORY NOTE
+========================================= */
+
+.directory-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-top: 65px;
+    padding: 25px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+}
+
+.directory-note-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 28px;
+    height: 28px;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.directory-note h3 {
+    margin: 0 0 7px;
+    font-size: 0.9rem;
+}
+
+.directory-note p {
+    max-width: 800px;
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 950px) {
+    .personnel-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .personnel-card {
+        grid-template-columns: 180px minmax(0, 1fr);
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .section-heading > p {
+        max-width: 650px;
+    }
+}
+
+
+@media (max-width: 650px) {
+    .personnel-page {
+        width: 92%;
+    }
+
+    .personnel-intro {
+        padding: 75px 0 45px;
+    }
+
+    .intro-meta {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .personnel-section {
+        padding: 55px 0;
+    }
+
+    .personnel-card {
+        grid-template-columns: 1fr;
+    }
+
+    .personnel-card-top {
+        top: 12px;
+        left: 12px;
+        right: 12px;
+    }
+
+    .personnel-card .portrait-placeholder {
+        min-height: 190px;
+        margin-top: 35px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .personnel-card-content {
+        padding: 25px;
+    }
+
+    .director-entry,
+    .director-known {
+        grid-template-columns: 35px minmax(0, 1fr);
+        gap: 12px;
+        padding: 20px 10px;
+    }
+
+    .director-appointment {
+        grid-column: 2;
+    }
+
+    .director-view {
+        grid-column: 2;
+    }
+
+    .full-personnel-record {
+        grid-template-columns: 1fr;
+    }
+
+    .record-portrait {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .record-portrait .portrait-placeholder {
+        min-height: 230px;
+    }
+
+    .full-record-content {
+        padding: 28px;
+    }
+
+    .record-facts {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .historical-personnel-card {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 22px;
+    }
+
+    .historical-monogram {
+        min-height: 130px;
+    }
+
+    .historical-record-meta {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .directory-note {
+        padding: 20px;
+    }
+}
