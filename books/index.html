@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse the Starchaser Archives literary collection.">
+    <title>Books — Starchaser Archives</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/books.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="site-brand" href="../index.html">
+                <span class="brand-name">Starchaser Archives</span>
+                <span class="brand-subtitle">A literary collection</span>
+            </a>
+
+            <nav class="main-nav" id="mainNav">
+                <a href="../index.html">Home</a>
+                <a href="index.html">Books</a>
+                <a href="../characters/index.html">Characters</a>
+                <a href="../author/index.html">Author</a>
+                <a href="#" class="feedback-link">Feedback / Questions</a>
+            </nav>
+
+            <div class="header-actions">
+                <span class="archive-status">
+                    <span class="status-dot"></span>
+                    ARCHIVE ONLINE
+                </span>
+
+                <button class="theme-toggle" id="themeToggle" aria-label="Switch theme">☾</button>
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="catalogue-hero">
+            <div class="container">
+                <p class="eyebrow">THE COLLECTION</p>
+                <h1 class="page-title">Books & Publications</h1>
+                <p class="section-description">
+                    Explore the publications of Starchaser Archives.
+                    Follow the suggested reading order or browse by collection.
+                </p>
+
+                <div class="catalogue-statistics" id="catalogueStatistics">
+                    <div>
+                        <strong id="availableCount">11</strong>
+                        <span>AVAILABLE BOOKS</span>
+                    </div>
+                    <div>
+                        <strong id="completedCount">0</strong>
+                        <span>COMPLETED</span>
+                    </div>
+                    <div>
+                        <strong id="remainingCount">11</strong>
+                        <span>REMAINING</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SUGGESTED ORDER -->
+
+        <section class="catalogue-section order-section">
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">WHERE TO BEGIN</p>
+                        <h2 class="section-title">Suggested Reading Order</h2>
+                        <p class="section-description">
+                            A recommended path through the collection.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="reading-order-list" id="readingOrderList">
+                    <div class="empty-state">Loading reading order...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CATALOGUE -->
+
+        <section class="catalogue-section browse-section">
+            <div class="container">
+                <div class="section-heading catalogue-heading">
+                    <div>
+                        <p class="eyebrow">EXPLORE THE ARCHIVE</p>
+                        <h2 class="section-title">Browse by Collection</h2>
+                    </div>
+
+                    <div class="catalogue-filters" aria-label="Filter books">
+                        <button class="filter-button active" data-filter="all">All</button>
+                        <button class="filter-button" data-filter="unread">Unread</button>
+                        <button class="filter-button" data-filter="read">Read</button>
+                    </div>
+                </div>
+
+                <div id="bookCollections">
+                    <div class="empty-state">Loading catalogue...</div>
+                </div>
+
+                <p class="catalogue-note">
+                    Completion status is stored locally in this browser.
+                    Reading progress is not synchronized across devices.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-main">
+                <div>
+                    <a class="site-brand" href="../index.html">
+                        <span class="brand-name">Starchaser Archives</span>
+                        <span class="brand-subtitle">A literary collection</span>
+                    </a>
+                    <p class="footer-description">
+                        A literary collection by Ren Hoshino.
+                        Stories, characters, and publications gathered in one place.
+                    </p>
+                </div>
+
+                <div class="footer-links">
+                    <a href="index.html">Books</a>
+                    <a href="../characters/index.html">Characters</a>
+                    <a href="../author/index.html">Author</a>
+                    <a href="#" class="feedback-link">Feedback / Questions</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© <span data-current-year></span> Starchaser Archives</span>
+                <span>An independent literary collection.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/theme.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/books.js"></script>
+</body>
+</html>

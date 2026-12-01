@@ -1,0 +1,233 @@
+
+[
+    {
+        "id": "rhealline",
+        "name": "Rhealline",
+        "portrait": "",
+        "category": "Principal Cast",
+        "subtitle": "Psychology student",
+        "summary": "A university student pursuing psychology, Rhealline approaches everyday life with a composed and thoughtful manner. Her college years bring her into the company of people who gradually become an important part of her life.",
+        "background": "Rhealline attends Starforger University as a psychology student, with an interest in the field's criminal, forensic, and clinical applications. She lives in a two-bedroom apartment and later shares it with Tokisaki.",
+        "personality": "Composed, observant, capable, and considerate. Rhealline is not particularly withdrawn or socially awkward; she can form friendships, enjoy ordinary activities, and express strong emotions.",
+        "details": [
+            {
+                "label": "Occupation",
+                "value": "University student"
+            },
+            {
+                "label": "Field of study",
+                "value": "Psychology"
+            },
+            {
+                "label": "Height",
+                "value": "169 cm"
+            },
+            {
+                "label": "Associated colour",
+                "value": "Purple"
+            }
+        ],
+        "affiliations": [
+            "Starforger University"
+        ]
+    },
+    {
+        "id": "tokisaki",
+        "name": "Tokisaki",
+        "portrait": "",
+        "category": "Principal Cast",
+        "subtitle": "Multimedia arts student",
+        "summary": "The youngest member of the central group, Tokisaki becomes part of Rhealline and Rhea's household. Her arrival changes the atmosphere of the apartment, bringing a new presence into what had previously been a quiet home.",
+        "background": "Tokisaki studies multimedia arts. She moves into Rhealline's apartment after Rhea asks whether Rhealline would mind having a roommate. She takes the second bedroom and gradually becomes part of the family.",
+        "personality": "Curious, expressive, and capable of forming warm connections with the people around her. Her conversations with SAM, the apartment's home assistant, become one of the small moments that help establish their household dynamic.",
+        "details": [
+            {
+                "label": "Field of study",
+                "value": "Multimedia Arts"
+            },
+            {
+                "label": "Household",
+                "value": "Rhealline and Rhea's home"
+            },
+            {
+                "label": "Associated colour",
+                "value": "Pink"
+            }
+        ],
+        "affiliations": []
+    },
+    {
+        "id": "felix",
+        "name": "Felix",
+        "portrait": "",
+        "category": "Principal Cast",
+        "subtitle": "Rhealline's father figure",
+        "summary": "Felix is one of the two people at the centre of Rhealline's family. Together with Rhea, he occupies an important place in her life and in the history behind the Starchaser family.",
+        "background": "Felix is Rhea's husband and Rhealline's father. His connection to the Starchaser family and a ring he leaves with Rhealline are significant to her story.",
+        "personality": "His established role is closely tied to family, legacy, and the history of Starchaser. Further personal details are best introduced through his dedicated backstory.",
+        "details": [
+            {
+                "label": "Family",
+                "value": "Husband of Rhea Watson"
+            },
+            {
+                "label": "Family",
+                "value": "Father of Rhealline"
+            },
+            {
+                "label": "Associated colour",
+                "value": "Navy"
+            }
+        ],
+        "affiliations": [
+            "Starchaser family"
+        ]
+    },
+    {
+        "id": "rhea",
+        "name": "Rhea Watson",
+        "portrait": "",
+        "category": "Principal Cast",
+        "subtitle": "Director of Starchaser Armory",
+        "summary": "Rhea is a central figure in the Starchaser family and a formidable presence in the company's public-facing leadership. She is Felix's wife and Rhealline's mother.",
+        "background": "Rhea is closely involved in Rhealline's life, including the decision to bring Tokisaki into their household. In her public role, she serves as Director of Starchaser Armory.",
+        "personality": "Decisive, capable, protective, and self-assured. Rhea balances her responsibilities with a personal investment in the people she considers family.",
+        "details": [
+            {
+                "label": "Position",
+                "value": "Director of Starchaser Armory"
+            },
+            {
+                "label": "Family",
+                "value": "Wife of Felix"
+            },
+            {
+                "label": "Family",
+                "value": "Mother of Rhealline"
+            },
+            {
+                "label": "Associated colour",
+                "value": "Dark red"
+            }
+        ],
+        "affiliations": [
+            "Starchaser Armory",
+            "Starchaser family"
+        ]
+    },
+    {
+        "id": "marcus",
+        "name": "Marcus",
+        "portrait": "",
+        "category": "Principal Cast",
+        "subtitle": "Member of Rhealline's friend group",
+        "summary": "A reserved and protective member of the group, Marcus is someone others can rely on. He is particularly careful behind the wheel and tends to approach situations with consideration.",
+        "background": "Marcus is part of Rhealline's university-era circle of friends. His history with Rain reaches further back, forming an important connection explored in their stories.",
+        "personality": "Protective, reserved, careful, and dependable. He tends to be measured rather than impulsive.",
+        "details": [
+            {
+                "label": "Field of study",
+                "value": "Psychology"
+            },
+            {
+                "label": "Associated colour",
+                "value": "Green"
+            }
+        ],
+        "affiliations": []
+    },
+    {
+        "id": "ren",
+        "name": "Ren",
+        "portrait": "",
+        "category": "Principal Cast",
+        "subtitle": "Member of Rhealline's friend group",
+        "summary": "Ren is one of the friends who becomes part of Rhealline's wider social circle during her university years.",
+        "background": "Ren's personal history is explored in a dedicated backstory within the collection. His connection to the wider cast is part of the group's shared story.",
+        "personality": "Further personality details will be added as his story is developed.",
+        "details": [
+            {
+                "label": "Associated colour",
+                "value": "Orange"
+            }
+        ],
+        "affiliations": []
+    },
+    {
+        "id": "rain",
+        "name": "Rain",
+        "portrait": "",
+        "category": "Principal Cast",
+        "subtitle": "Rally co-driver",
+        "summary": "Rain is connected to Marcus through a friendship that predates the main group. Her story explores that history and brings her into the world of competitive rally driving.",
+        "background": "Previously known as Elena Aurelia, Rain becomes Marcus's co-driver in a rally held under torrential-rain conditions. Her story is closely associated with the racing events in the collection.",
+        "personality": "Her established story places her in a demanding motorsport environment, where trust and coordination with her driver matter. Further personality details will be developed through her dedicated story.",
+        "details": [
+            {
+                "label": "Former name",
+                "value": "Elena Aurelia"
+            },
+            {
+                "label": "Role",
+                "value": "Rally co-driver"
+            },
+            {
+                "label": "Associated colour",
+                "value": "Yellow"
+            }
+        ],
+        "affiliations": []
+    },
+    {
+        "id": "darren",
+        "name": "Darren",
+        "portrait": "",
+        "category": "Principal Cast",
+        "subtitle": "Software developer and investor",
+        "summary": "Darren is a technically accomplished member of the wider cast, known for his work in software development and his involvement in a growing technology venture.",
+        "background": "Darren is a lead developer and one of the top investors in his company. His personal history is explored in a dedicated backstory.",
+        "personality": "His established role reflects technical ability, ambition, and a strong involvement in the development of his company. Further details will be expanded in his backstory.",
+        "details": [
+            {
+                "label": "Occupation",
+                "value": "Lead software developer"
+            },
+            {
+                "label": "Other role",
+                "value": "Top investor"
+            },
+            {
+                "label": "Height",
+                "value": "167 cm"
+            },
+            {
+                "label": "Associated colour",
+                "value": "Royal blue"
+            }
+        ],
+        "affiliations": []
+    },
+    {
+        "id": "julie",
+        "name": "Julie",
+        "portrait": "",
+        "category": "Principal Cast",
+        "subtitle": "Member of the wider cast",
+        "summary": "Julie is part of the wider group of characters whose individual histories add to the world surrounding Rhealline.",
+        "background": "Julie's personal history is explored in a dedicated backstory. She is also connected to the Hoshino Cafe setting.",
+        "personality": "Further personality details will be added as her dedicated story is developed.",
+        "details": [
+            {
+                "label": "Associated colour",
+                "value": "Bright red"
+            },
+            {
+                "label": "Height",
+                "value": "165 cm (tentative)"
+            }
+        ],
+        "affiliations": [
+            "Hoshino Cafe"
+        ]
+    }
+]

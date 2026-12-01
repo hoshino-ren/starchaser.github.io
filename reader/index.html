@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f3f8">
+    <title>Starchaser Archives — Reader</title>
+    <link rel="stylesheet" href="reader.css">
+</head>
+<body>
+
+    <header class="reader-toolbar" id="readerToolbar">
+        <div class="toolbar-left">
+            <button class="icon-button" id="menuToggle" aria-label="Open reader menu">
+                ☰
+            </button>
+            <span class="reader-brand">STARCHASER ARCHIVES</span>
+        </div>
+
+        <div class="toolbar-right">
+            <span id="chapterIndicator">Chapter 1 of 2</span>
+        </div>
+    </header>
+
+    <nav class="reader-menu panel" id="readerMenu" hidden>
+        <button id="bookInfoButton">Book information</button>
+        <button id="chapterIndexButton">Chapter index</button>
+        <button id="appearanceButton">Appearance</button>
+        <button id="feedbackButton">Feedback / Questions</button>
+        <hr>
+        <button id="exitReaderButton">Return to book information</button>
+    </nav>
+
+    <aside class="reader-panel panel" id="chapterPanel" hidden>
+        <div class="panel-heading">
+            <h2>Chapters</h2>
+            <button class="close-button" data-close="chapterPanel">×</button>
+        </div>
+        <div id="chapterList"></div>
+    </aside>
+
+    <aside class="reader-panel panel" id="appearancePanel" hidden>
+        <div class="panel-heading">
+            <h2>Appearance</h2>
+            <button class="close-button" data-close="appearancePanel">×</button>
+        </div>
+
+        <label for="fontFamily">Font family</label>
+        <select id="fontFamily">
+            <option value="serif">Serif</option>
+            <option value="sans-serif">Sans-serif</option>
+        </select>
+
+        <label for="fontSize">Font size</label>
+        <div class="setting-row">
+            <input type="range" id="fontSize" min="15" max="25" value="19">
+            <span id="fontSizeValue">19px</span>
+        </div>
+
+        <label for="lineSpacing">Line spacing</label>
+        <select id="lineSpacing">
+            <option value="1.55">Compact</option>
+            <option value="1.8" selected>Normal</option>
+            <option value="2.05">Relaxed</option>
+        </select>
+
+        <label for="readingWidth">Reading width</label>
+        <select id="readingWidth">
+            <option value="620px">Narrow</option>
+            <option value="760px" selected>Comfortable</option>
+            <option value="920px">Wide</option>
+        </select>
+
+        <label for="readerTheme">Reader theme</label>
+        <select id="readerTheme">
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+        </select>
+
+        <button class="reset-button" id="resetAppearance">Reset appearance</button>
+    </aside>
+
+    <main class="reader-main" id="readerMain">
+        <article class="reading-content">
+            <div class="book-heading">
+                <p class="book-label">STARCHASER ARCHIVES</p>
+                <h1 id="bookTitle">Rhealline</h1>
+                <p id="chapterTitle">Chapter One</p>
+            </div>
+
+            <div id="chapterContent" class="chapter-content">
+                <p>Loading chapter...</p>
+            </div>
+
+            <div class="chapter-end" id="chapterEnd"></div>
+        </article>
+    </main>
+
+    <footer class="reader-controls" id="readerControls">
+        <button id="previousChapter" disabled>← Previous</button>
+        <div class="progress-area">
+            <span id="progressText">Chapter 1 of 2</span>
+            <div class="progress-track">
+                <div id="progressBar"></div>
+            </div>
+        </div>
+        <button id="nextChapter">Next →</button>
+    </footer>
+
+    <!-- Markdown parser for the prototype. We'll bundle it locally later. -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="reader.js"></script>
+</body>
+</html>

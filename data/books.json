@@ -1,0 +1,124 @@
+
+[
+    {
+        "id": "rhealline",
+        "title": "Rhealline",
+        "category": "Primary Books",
+        "order": 1,
+        "page": "books/rhealline.html",
+        "cover": "",
+        "featured": true,
+        "synopsis": "Publication description to be added."
+    },
+    {
+        "id": "combat-collections",
+        "title": "Combat Collections",
+        "category": "Character Stories",
+        "order": 2,
+        "page": "books/combat-collections.html",
+        "cover": "",
+        "featured": true,
+        "synopsis": "Publication description to be added."
+    },
+    {
+        "id": "drop",
+        "title": "Drop",
+        "category": "Primary Books",
+        "order": 3,
+        "page": "books/drop.html",
+        "cover": "",
+        "featured": true,
+        "synopsis": "Publication description to be added."
+    },
+    {
+        "id": "01100100",
+        "title": "01100100",
+        "category": "Character Stories",
+        "order": 4,
+        "page": "books/01100100.html",
+        "cover": "",
+        "featured": false,
+        "synopsis": "Publication description to be added."
+    },
+    {
+        "id": "princess-9mm",
+        "title": "Princess 9mm",
+        "category": "Character Stories",
+        "order": 5,
+        "page": "books/princess-9mm.html",
+        "cover": "",
+        "featured": false,
+        "synopsis": "Publication description to be added."
+    },
+    {
+        "id": "a-great-day-for-rain",
+        "title": "A Great Day for Rain",
+        "category": "Character Stories",
+        "order": 6,
+        "page": "books/a-great-day-for-rain.html",
+        "cover": "",
+        "featured": false,
+        "synopsis": "Publication description to be added."
+    },
+    {
+        "id": "starchaser",
+        "title": "Starchaser",
+        "category": "Corporate History",
+        "order": 7,
+        "page": "books/starchaser.html",
+        "cover": "",
+        "featured": false,
+        "synopsis": "Publication description to be added."
+    },
+    {
+        "id": "starchaser-2",
+        "title": "Starchaser 2",
+        "category": "Corporate History",
+        "order": 8,
+        "page": "books/starchaser-2.html",
+        "cover": "",
+        "featured": false,
+        "synopsis": "Publication description to be added."
+    },
+    {
+        "id": "race-day",
+        "title": "Race Day",
+        "category": "Primary Books",
+        "order": 9,
+        "page": "books/race-day.html",
+        "cover": "",
+        "featured": false,
+        "synopsis": "Publication description to be added."
+    },
+    {
+        "id": "contract",
+        "title": "Contract",
+        "category": "Primary Books",
+        "order": 10,
+        "page": "books/contract.html",
+        "cover": "",
+        "featured": false,
+        "synopsis": "Publication description to be added."
+    },
+    {
+        "id": "kurohana",
+        "title": "Kurohana",
+        "category": "Corporate History",
+        "order": 11,
+        "page": "books/kurohana.html",
+        "cover": "",
+        "featured": false,
+        "synopsis": "Publication description to be added."
+    },
+    {
+        "id": "you-shouldnt-be-reading-this",
+        "title": "you shouldnt be reading this",
+        "category": "Character Stories",
+        "order": 12,
+        "page": "books/get-out.html",
+        "cover": "",
+        "featured": false,
+        "synopsis": "The final volume in the collection.",
+        "lockedUntilAllComplete": true
+    }
+]
