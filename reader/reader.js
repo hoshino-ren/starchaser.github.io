@@ -403,6 +403,11 @@ $("nextChapter").addEventListener("click", () => {
    AUTO-HIDING CONTROLS
 -------------------------------- */
 
+
+/* --------------------------------
+   AUTO-HIDING CONTROLS
+-------------------------------- */
+
 function showControls(startTimer = true) {
     document.body.classList.remove("controls-hidden");
 
@@ -423,17 +428,78 @@ function scheduleHide() {
     }, 3000);
 }
 
-document.addEventListener("pointermove", () => {
-    showControls();
+/* MOUSE AND PEN INTERACTION */
+
+document.addEventListener("pointermove", event => {
+    if (event.pointerType !== "touch") {
+        showControls();
+    }
 });
 
-document.addEventListener("pointerdown", () => {
-    showControls();
+document.addEventListener("pointerdown", event => {
+    if (event.pointerType !== "touch") {
+        showControls();
+    }
 });
 
-document.addEventListener("touchstart", () => {
-    showControls();
+/* TOUCH GESTURE DETECTION */
+
+let touchStartX = 0;
+let touchStartY = 0;
+let touchStartTime = 0;
+let touchMoved = false;
+
+const TAP_MOVEMENT_THRESHOLD = 12;
+const TAP_TIME_THRESHOLD = 350;
+
+document.addEventListener("touchstart", event => {
+    if (event.touches.length !== 1) {
+        touchMoved = true;
+        return;
+    }
+
+    const touch = event.touches[0];
+
+    touchStartX = touch.clientX;
+    touchStartY = touch.clientY;
+    touchStartTime = Date.now();
+    touchMoved = false;
 }, { passive: true });
+
+document.addEventListener("touchmove", event => {
+    if (event.touches.length !== 1) {
+        touchMoved = true;
+        return;
+    }
+
+    const touch = event.touches[0];
+
+    const deltaX = Math.abs(touch.clientX - touchStartX);
+    const deltaY = Math.abs(touch.clientY - touchStartY);
+
+    if (
+        deltaX > TAP_MOVEMENT_THRESHOLD ||
+        deltaY > TAP_MOVEMENT_THRESHOLD
+    ) {
+        touchMoved = true;
+    }
+}, { passive: true });
+
+document.addEventListener("touchend", event => {
+    if (touchMoved || !event.changedTouches.length) return;
+
+    const elapsed = Date.now() - touchStartTime;
+
+    if (elapsed <= TAP_TIME_THRESHOLD) {
+        showControls();
+    }
+}, { passive: true });
+
+document.addEventListener("touchcancel", () => {
+    touchMoved = true;
+}, { passive: true });
+
+/* KEYBOARD INTERACTION */
 
 document.addEventListener("keydown", event => {
     showControls();
@@ -442,11 +508,19 @@ document.addEventListener("keydown", event => {
         closePanels();
     }
 
-    if (event.key === "ArrowLeft" && !event.target.matches("input, select, textarea")) {
-        if (currentChapter > 0) loadChapter(currentChapter - 1);
+    if (
+        event.key === "ArrowLeft" &&
+        !event.target.matches("input, select, textarea")
+    ) {
+        if (currentChapter > 0) {
+            loadChapter(currentChapter - 1);
+        }
     }
 
-    if (event.key === "ArrowRight" && !event.target.matches("input, select, textarea")) {
+    if (
+        event.key === "ArrowRight" &&
+        !event.target.matches("input, select, textarea")
+    ) {
         if (currentChapter < book.chapters.length - 1) {
             loadChapter(currentChapter + 1);
         }
