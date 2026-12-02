@@ -485,7 +485,6 @@ document.addEventListener("touchmove", event => {
     }
 }, { passive: true });
 
-
 document.addEventListener("touchend", event => {
     if (touchMoved || !event.changedTouches.length) return;
 
@@ -493,9 +492,9 @@ document.addEventListener("touchend", event => {
 
     if (elapsed > TAP_TIME_THRESHOLD) return;
 
-    // Don't toggle the interface when interacting with its buttons or panels.
+    // Ignore taps on actual buttons, links, and form controls.
     if (event.target.closest(
-        "#readerToolbar, #readerControls, #readerMenu, #chapterPanel, #appearancePanel"
+        "button, a, input, select, textarea, [role='button']"
     )) {
         return;
     }
@@ -510,7 +509,6 @@ document.addEventListener("touchend", event => {
         document.body.classList.add("controls-hidden");
     }
 }, { passive: true });
-
 
 document.addEventListener("touchcancel", () => {
     touchMoved = true;
