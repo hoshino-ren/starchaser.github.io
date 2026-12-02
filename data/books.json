@@ -8,7 +8,17 @@
         "page": "books/rhealline.html",
         "cover": "",
         "featured": true,
-        "synopsis": "Publication description to be added."
+        "synopsis": "Follow the journey of Rhealline, a young Psychology freshman, as she navigates the complexities of her world.",
+        "chapters": [
+    {
+        "title": "Chapter One",
+        "file": "content/rhealline/chapter-01.md"
+    },
+    {
+        "title": "Chapter Two",
+        "file": "content/rhealline/chapter-02.md"
+    }
+]
     },
     {
         "id": "combat-collections",
@@ -18,7 +28,8 @@
         "page": "books/combat-collections.html",
         "cover": "",
         "featured": true,
-        "synopsis": "Publication description to be added."
+        "synopsis": "A collection of stories that made Rhealline realize the ordinary world around her is not so safe.",
+        "chapters": []
     },
     {
         "id": "drop",
@@ -28,7 +39,8 @@
         "page": "books/drop.html",
         "cover": "",
         "featured": true,
-        "synopsis": "Publication description to be added."
+        "synopsis": "If given the chance, would you drop everything and run?",
+        "chapters": []
     },
     {
         "id": "01100100",
@@ -38,7 +50,8 @@
         "page": "books/01100100.html",
         "cover": "",
         "featured": false,
-        "synopsis": "Publication description to be added."
+        "synopsis": "Everything in the universe can be defined by zeroes and ones, or so it seemed.",
+        "chapters": []
     },
     {
         "id": "princess-9mm",
@@ -48,7 +61,8 @@
         "page": "books/princess-9mm.html",
         "cover": "",
         "featured": false,
-        "synopsis": "Publication description to be added."
+        "synopsis": "Not all candies are truly sweet.",
+        "chapters": []
     },
     {
         "id": "a-great-day-for-rain",
@@ -58,7 +72,8 @@
         "page": "books/a-great-day-for-rain.html",
         "cover": "",
         "featured": false,
-        "synopsis": "Publication description to be added."
+        "synopsis": "Another day, another mourning.",
+        "chapters": []
     },
     {
         "id": "starchaser",
@@ -68,7 +83,8 @@
         "page": "books/starchaser.html",
         "cover": "",
         "featured": false,
-        "synopsis": "Publication description to be added."
+        "synopsis": "Where it all began.",
+        "chapters": []
     },
     {
         "id": "starchaser-2",
@@ -78,7 +94,8 @@
         "page": "books/starchaser-2.html",
         "cover": "",
         "featured": false,
-        "synopsis": "Publication description to be added."
+        "synopsis": "Where it all changed.",
+        "chapters": []
     },
     {
         "id": "race-day",
@@ -88,7 +105,8 @@
         "page": "books/race-day.html",
         "cover": "",
         "featured": false,
-        "synopsis": "Publication description to be added."
+        "synopsis": "Everything hits you at 300km/h.",
+        "chapters": []
     },
     {
         "id": "contract",
@@ -98,7 +116,8 @@
         "page": "books/contract.html",
         "cover": "",
         "featured": false,
-        "synopsis": "Publication description to be added."
+        "synopsis": "A binding agreement with consequences.",
+        "chapters": []
     },
     {
         "id": "kurohana",
@@ -108,7 +127,8 @@
         "page": "books/kurohana.html",
         "cover": "",
         "featured": false,
-        "synopsis": "Publication description to be added."
+        "synopsis": "Two sides of the same coin.",
+        "chapters": []
     },
     {
         "id": "you-shouldnt-be-reading-this",
@@ -118,7 +138,8 @@
         "page": "books/get-out.html",
         "cover": "",
         "featured": false,
-        "synopsis": "The final volume in the collection.",
+        "synopsis": " ",
+        "chapters": [],
         "lockedUntilAllComplete": true
     }
 ]
