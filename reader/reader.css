@@ -384,3 +384,8 @@ body.controls-hidden .reader-controls {
         width: 30vw;
     }
 }
+
+#chapterContent {
+    -webkit-user-select: none;
+    user-select: none;
+}
