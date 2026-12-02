@@ -18,8 +18,14 @@
             <span class="reader-brand">STARCHASER ARCHIVES</span>
         </div>
 
+        <div class="toolbar-context" id="toolbarContext" hidden>
+            <span id="toolbarBookTitle"></span>
+            <span class="toolbar-context-divider">/</span>
+            <span id="toolbarChapterTitle"></span>
+        </div>
+
         <div class="toolbar-right">
-            <span id="chapterIndicator">Chapter 1 of 2</span>
+            <span id="chapterIndicator">—</span>
         </div>
     </header>
 
@@ -83,15 +89,13 @@
 
     <main class="reader-main" id="readerMain">
         <article class="reading-content">
-            <div class="book-heading">
+            <div class="book-heading" id="bookHeading">
                 <p class="book-label">STARCHASER ARCHIVES</p>
-                <h1 id="bookTitle">Rhealline</h1>
-                <p id="chapterTitle">Chapter One</p>
+                <h1 id="bookTitle"> </h1>
+                <p id="chapterTitle"></p>
             </div>
 
-            <div id="chapterContent" class="chapter-content">
-                <p>Loading chapter...</p>
-            </div>
+            <div id="chapterContent" class="chapter-content"></div>
 
             <div class="chapter-end" id="chapterEnd"></div>
         </article>
@@ -100,15 +104,14 @@
     <footer class="reader-controls" id="readerControls">
         <button id="previousChapter" disabled>← Previous</button>
         <div class="progress-area">
-            <span id="progressText">Chapter 1 of 2</span>
+            <span id="progressText">—</span>
             <div class="progress-track">
                 <div id="progressBar"></div>
             </div>
         </div>
-        <button id="nextChapter">Next →</button>
+        <button id="nextChapter" disabled>Next →</button>
     </footer>
 
-    <!-- Markdown parser for the prototype. We'll bundle it locally later. -->
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <script src="reader.js"></script>
 </body>

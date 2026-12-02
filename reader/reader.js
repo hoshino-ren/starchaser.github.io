@@ -1,28 +1,18 @@
 
 /* --------------------------------
-   READER TEST CONFIGURATION
+   READER CONFIGURATION
 -------------------------------- */
-
-const book = {
-    id: "rhealline",
-    title: "Rhealline",
-    chapters: [
-        {
-            title: "Chapter One",
-            file: "../content/rhealline/chapter-01.md"
-        },
-        {
-            title: "Chapter Two",
-            file: "../content/rhealline/chapter-02.md"
-        }
-    ]
-};
 
 const progressKey = "starchaser-reading-progress";
 const settingsKey = "starchaser-reader-settings";
+const completionKey = "starchaser-completed-books";
 
+let book = null;
 let currentChapter = 0;
 let hideTimer = null;
+let scrollSaveTimer = null;
+let chapterLoadToken = 0;
+let headingObserver = null;
 
 const $ = (id) => document.getElementById(id);
 
@@ -38,19 +28,73 @@ const chapterList = $("chapterList");
 
 const panels = [menu, chapterPanel, appearancePanel];
 
+
+/* --------------------------------
+   PUBLICATION DATA
+-------------------------------- */
+
+function getPublicationUrl(path) {
+    return new URL(`../${path}`, window.location.href).href;
+}
+
+function getBookPageUrl() {
+    if (book && book.page) {
+        return getPublicationUrl(book.page);
+    }
+
+    return "../books/index.html";
+}
+
+async function loadPublicationData() {
+    const response = await fetch("../data/books.json");
+
+    if (!response.ok) {
+        throw new Error("Publication catalogue could not be loaded.");
+    }
+
+    const publications = await response.json();
+
+    const params = new URLSearchParams(window.location.search);
+    const requestedBookId = params.get("book");
+
+    if (!requestedBookId) {
+        throw new Error("No publication was selected.");
+    }
+
+    const selectedBook = publications.find(
+        publication => publication.id === requestedBookId
+    );
+
+    if (!selectedBook) {
+        throw new Error("The requested publication could not be found.");
+    }
+
+    book = selectedBook;
+
+    if (!Array.isArray(book.chapters)) {
+        book.chapters = [];
+    }
+
+    document.title = `${book.title} — Starchaser Archives`;
+}
+
+
 /* --------------------------------
    READING PROGRESS
 -------------------------------- */
 
 function getProgress() {
     try {
-        return JSON.parse(localStorage.getItem(progressKey)) || {};
+        const saved = JSON.parse(localStorage.getItem(progressKey));
+        return saved && typeof saved === "object" ? saved : {};
     } catch {
         return {};
     }
 }
 
 function saveProgress() {
+    if (!book || book.chapters.length === 0) return;
+
     const progress = getProgress();
 
     progress[book.id] = {
@@ -63,6 +107,8 @@ function saveProgress() {
 }
 
 function restoreProgress() {
+    if (!book || book.chapters.length === 0) return 0;
+
     const progress = getProgress();
     const saved = progress[book.id];
 
@@ -72,38 +118,53 @@ function restoreProgress() {
             book.chapters.length - 1
         );
 
-        return saved.scroll || 0;
+        return Number(saved.scroll) || 0;
     }
 
     return 0;
 }
 
+
 /* --------------------------------
    CHAPTER LOADING
 -------------------------------- */
 
-async function loadChapter(index, restoreScroll = false) {
-    if (index < 0 || index >= book.chapters.length) return;
+async function loadChapter(index, restoreScroll = 0) {
+    if (!book || index < 0 || index >= book.chapters.length) {
+        return;
+    }
 
     currentChapter = index;
 
     const chapter = book.chapters[currentChapter];
+    const loadToken = ++chapterLoadToken;
 
     $("bookTitle").textContent = book.title;
     chapterTitle.textContent = chapter.title;
+    
+    updateToolbarContext();
+
     $("chapterIndicator").textContent =
         `Chapter ${index + 1} of ${book.chapters.length}`;
 
     chapterContent.innerHTML = "<p>Loading chapter...</p>";
+    $("chapterEnd").innerHTML = "";
+
+    updateNavigation();
+    renderChapterList();
 
     try {
-        const response = await fetch(chapter.file);
+        const chapterUrl = getPublicationUrl(chapter.file);
+        const response = await fetch(chapterUrl);
 
         if (!response.ok) {
             throw new Error("Chapter file could not be loaded.");
         }
 
         const markdown = await response.text();
+
+        // Ignore an older request if another chapter was selected.
+        if (loadToken !== chapterLoadToken) return;
 
         if (window.marked) {
             chapterContent.innerHTML = marked.parse(markdown);
@@ -112,48 +173,89 @@ async function loadChapter(index, restoreScroll = false) {
         }
 
     } catch (error) {
-        chapterContent.innerHTML = `
-            <p>Unable to load this chapter.</p>
-            <p>Check that the Markdown file exists at:</p>
-            <p><code>${chapter.file}</code></p>
-        `;
+        if (loadToken !== chapterLoadToken) return;
+
+        chapterContent.innerHTML = "";
+
+        const message = document.createElement("p");
+        message.textContent = "Unable to load this chapter.";
+
+        const explanation = document.createElement("p");
+        explanation.textContent =
+            "Please check that the Markdown file exists at:";
+
+        const path = document.createElement("code");
+        path.textContent = chapter.file;
+
+        chapterContent.append(message, explanation, path);
 
         console.error(error);
     }
+
+    if (loadToken !== chapterLoadToken) return;
 
     updateNavigation();
     renderChapterList();
     renderCompletionButton();
 
     window.scrollTo({
-        top: restoreScroll,
-        behavior: "instant"
+        top: Number(restoreScroll) || 0,
+        behavior: "auto"
     });
 
     saveProgress();
 }
 
+
+/* --------------------------------
+   CHAPTER NAVIGATION
+-------------------------------- */
+
 function updateNavigation() {
+    const total = book?.chapters.length || 0;
+
+    if (total === 0) {
+        $("previousChapter").disabled = true;
+        $("nextChapter").disabled = true;
+
+        $("chapterIndicator").textContent = "Not available";
+        $("progressText").textContent = "No chapters available";
+        $("progressBar").style.width = "0%";
+
+        return;
+    }
+
     $("previousChapter").disabled = currentChapter === 0;
 
     $("nextChapter").disabled =
-        currentChapter === book.chapters.length - 1;
+        currentChapter === total - 1;
 
-    const progress = ((currentChapter + 1) / book.chapters.length) * 100;
+    const progress = ((currentChapter + 1) / total) * 100;
 
     $("progressBar").style.width = `${progress}%`;
 
     $("progressText").textContent =
-        `Chapter ${currentChapter + 1} of ${book.chapters.length}`;
+        `Chapter ${currentChapter + 1} of ${total}`;
+
+    $("chapterIndicator").textContent =
+        `Chapter ${currentChapter + 1} of ${total}`;
 }
 
 function renderChapterList() {
     chapterList.innerHTML = "";
 
+    if (!book || book.chapters.length === 0) {
+        const message = document.createElement("p");
+        message.textContent = "No chapters are available yet.";
+        chapterList.appendChild(message);
+        return;
+    }
+
     book.chapters.forEach((chapter, index) => {
         const button = document.createElement("button");
 
-        button.textContent = `${String(index + 1).padStart(2, "0")} — ${chapter.title}`;
+        button.textContent =
+            `${String(index + 1).padStart(2, "0")} — ${chapter.title}`;
 
         if (index === currentChapter) {
             button.classList.add("active");
@@ -162,12 +264,24 @@ function renderChapterList() {
         button.addEventListener("click", () => {
             closePanels();
             loadChapter(index);
-            window.scrollTo({ top: 0, behavior: "smooth" });
         });
 
         chapterList.appendChild(button);
     });
 }
+
+$("previousChapter").addEventListener("click", () => {
+    if (currentChapter > 0) {
+        loadChapter(currentChapter - 1);
+    }
+});
+
+$("nextChapter").addEventListener("click", () => {
+    if (book && currentChapter < book.chapters.length - 1) {
+        loadChapter(currentChapter + 1);
+    }
+});
+
 
 /* --------------------------------
    BOOK COMPLETION
@@ -175,7 +289,8 @@ function renderChapterList() {
 
 function getCompletedBooks() {
     try {
-        return JSON.parse(localStorage.getItem("starchaser-completed-books")) || [];
+        const saved = JSON.parse(localStorage.getItem(completionKey));
+        return Array.isArray(saved) ? saved : [];
     } catch {
         return [];
     }
@@ -185,8 +300,11 @@ function renderCompletionButton() {
     const end = $("chapterEnd");
     end.innerHTML = "";
 
+    if (!book || book.chapters.length === 0) return;
+
     const completed = getCompletedBooks().includes(book.id);
-    const isLastChapter = currentChapter === book.chapters.length - 1;
+    const isLastChapter =
+        currentChapter === book.chapters.length - 1;
 
     if (!isLastChapter) return;
 
@@ -200,9 +318,12 @@ function renderCompletionButton() {
         undo.textContent = "Undo completion";
 
         undo.addEventListener("click", () => {
-            const updated = getCompletedBooks().filter(id => id !== book.id);
+            const updated = getCompletedBooks().filter(
+                id => id !== book.id
+            );
+
             localStorage.setItem(
-                "starchaser-completed-books",
+                completionKey,
                 JSON.stringify(updated)
             );
 
@@ -225,7 +346,7 @@ function renderCompletionButton() {
         }
 
         localStorage.setItem(
-            "starchaser-completed-books",
+            completionKey,
             JSON.stringify(completedBooks)
         );
 
@@ -234,6 +355,80 @@ function renderCompletionButton() {
 
     end.appendChild(button);
 }
+
+
+/* --------------------------------
+   EMPTY AND INVALID PUBLICATIONS
+-------------------------------- */
+
+function showUnavailablePublication(message) {
+    $("bookTitle").textContent = book?.title || "Publication unavailable";
+    chapterTitle.textContent = "";
+
+    chapterContent.textContent = message;
+
+    $("chapterEnd").innerHTML = "";
+
+    $("previousChapter").disabled = true;
+    $("nextChapter").disabled = true;
+
+    $("chapterIndicator").textContent = "Not available";
+    $("progressText").textContent = "No chapters available";
+    $("progressBar").style.width = "0%";
+
+    chapterList.innerHTML = "";
+
+    const panelMessage = document.createElement("p");
+    panelMessage.textContent = "No chapters are available yet.";
+    chapterList.appendChild(panelMessage);
+
+    $("toolbarContext").hidden = true;
+}
+
+function showReaderError(error) {
+    console.error(error);
+
+    showUnavailablePublication(
+        error.message || "The requested publication is unavailable."
+    );
+
+    document.title = "Reader — Starchaser Archives";
+}
+
+
+/* --------------------------------
+   SCROLLED TITLE CONTEXT
+-------------------------------- */
+
+function setupHeadingObserver() {
+    if (headingObserver) {
+        headingObserver.disconnect();
+    }
+
+    const context = $("toolbarContext");
+    context.hidden = true;
+
+    if (!("IntersectionObserver" in window)) return;
+
+    headingObserver = new IntersectionObserver(entries => {
+        const headingVisible = entries[0].isIntersecting;
+
+        context.hidden = headingVisible;
+    }, {
+        root: null,
+        rootMargin: "-64px 0px 0px 0px",
+        threshold: 0
+    });
+
+    headingObserver.observe($("bookHeading"));
+}
+
+function updateToolbarContext() {
+    $("toolbarBookTitle").textContent = book?.title || "";
+    $("toolbarChapterTitle").textContent =
+        book?.chapters[currentChapter]?.title || "";
+}
+
 
 /* --------------------------------
    READER APPEARANCE
@@ -329,6 +524,7 @@ $("resetAppearance").addEventListener("click", () => {
     saveSettings(defaultSettings);
 });
 
+
 /* --------------------------------
    MENU AND PANELS
 -------------------------------- */
@@ -369,39 +565,17 @@ document.querySelectorAll("[data-close]").forEach(button => {
 });
 
 $("bookInfoButton").addEventListener("click", () => {
-    window.location.href = "../books/rhealline.html";
+    window.location.href = getBookPageUrl();
 });
 
 $("exitReaderButton").addEventListener("click", () => {
     saveProgress();
-    window.location.href = "../books/rhealline.html";
+    window.location.href = getBookPageUrl();
 });
 
 $("feedbackButton").addEventListener("click", () => {
     alert("Your Feedback / Questions form link will be added here.");
 });
-
-/* --------------------------------
-   CHAPTER NAVIGATION
--------------------------------- */
-
-$("previousChapter").addEventListener("click", () => {
-    if (currentChapter > 0) {
-        loadChapter(currentChapter - 1);
-        window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-});
-
-$("nextChapter").addEventListener("click", () => {
-    if (currentChapter < book.chapters.length - 1) {
-        loadChapter(currentChapter + 1);
-        window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-});
-
-/* --------------------------------
-   AUTO-HIDING CONTROLS
--------------------------------- */
 
 
 /* --------------------------------
@@ -428,7 +602,10 @@ function scheduleHide() {
     }, 3000);
 }
 
-/* MOUSE AND PEN INTERACTION */
+
+/* --------------------------------
+   MOUSE AND PEN INTERACTION
+-------------------------------- */
 
 document.addEventListener("pointermove", event => {
     if (event.pointerType !== "touch") {
@@ -442,7 +619,10 @@ document.addEventListener("pointerdown", event => {
     }
 });
 
-/* TOUCH GESTURE DETECTION */
+
+/* --------------------------------
+   TOUCH GESTURE DETECTION
+-------------------------------- */
 
 let touchStartX = 0;
 let touchStartY = 0;
@@ -492,7 +672,7 @@ document.addEventListener("touchend", event => {
 
     if (elapsed > TAP_TIME_THRESHOLD) return;
 
-    // Ignore taps on actual buttons, links, and form controls.
+    // Ignore taps on buttons, links, and form controls.
     if (event.target.closest(
         "button, a, input, select, textarea, [role='button']"
     )) {
@@ -514,7 +694,10 @@ document.addEventListener("touchcancel", () => {
     touchMoved = true;
 }, { passive: true });
 
-/* KEYBOARD INTERACTION */
+
+/* --------------------------------
+   KEYBOARD INTERACTION
+-------------------------------- */
 
 document.addEventListener("keydown", event => {
     showControls();
@@ -536,17 +719,16 @@ document.addEventListener("keydown", event => {
         event.key === "ArrowRight" &&
         !event.target.matches("input, select, textarea")
     ) {
-        if (currentChapter < book.chapters.length - 1) {
+        if (book && currentChapter < book.chapters.length - 1) {
             loadChapter(currentChapter + 1);
         }
     }
 });
 
+
 /* --------------------------------
    SAVE SCROLL POSITION
 -------------------------------- */
-
-let scrollSaveTimer;
 
 window.addEventListener("scroll", () => {
     clearTimeout(scrollSaveTimer);
@@ -558,14 +740,44 @@ window.addEventListener("scroll", () => {
 
 window.addEventListener("beforeunload", saveProgress);
 
+
 /* --------------------------------
    INITIALIZE READER
 -------------------------------- */
 
-const savedScroll = restoreProgress();
+async function initializeReader() {
+    applySettings(getSettings());
 
-applySettings(getSettings());
+    try {
+        await loadPublicationData();
 
-loadChapter(currentChapter, savedScroll);
+        $("bookTitle").textContent = book.title;
 
-showControls();
+        if (book.chapters.length === 0) {
+            showUnavailablePublication(
+                "This publication is not yet available in the reader."
+            );
+
+            setupHeadingObserver();
+            showControls();
+            return;
+        }
+
+        const savedScroll = restoreProgress();
+
+        updateToolbarContext();
+
+        await loadChapter(currentChapter, savedScroll);
+
+        updateToolbarContext();
+        setupHeadingObserver();
+
+        showControls();
+
+    } catch (error) {
+        showReaderError(error);
+        showControls();
+    }
+}
+
+initializeReader();

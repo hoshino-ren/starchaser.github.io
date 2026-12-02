@@ -389,3 +389,53 @@ body.controls-hidden .reader-controls {
     -webkit-user-select: none;
     user-select: none;
 }
+
+
+/* --------------------------------
+   SCROLLED TITLE CONTEXT
+-------------------------------- */
+
+.toolbar-context {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    flex: 1;
+    margin: 0 20px;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+.toolbar-context[hidden] {
+    display: none;
+}
+
+#toolbarBookTitle {
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#toolbarChapterTitle {
+    color: var(--reader-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.toolbar-context-divider {
+    color: var(--reader-muted);
+    flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+    .toolbar-context {
+        gap: 5px;
+        margin: 0 8px;
+        font-size: 11px;
+    }
+
+    .reader-brand {
+        font-size: 10px;
+    }
+}
