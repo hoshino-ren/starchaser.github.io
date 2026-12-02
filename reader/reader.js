@@ -485,15 +485,32 @@ document.addEventListener("touchmove", event => {
     }
 }, { passive: true });
 
+
 document.addEventListener("touchend", event => {
     if (touchMoved || !event.changedTouches.length) return;
 
     const elapsed = Date.now() - touchStartTime;
 
-    if (elapsed <= TAP_TIME_THRESHOLD) {
+    if (elapsed > TAP_TIME_THRESHOLD) return;
+
+    // Don't toggle the interface when interacting with its buttons or panels.
+    if (event.target.closest(
+        "#readerToolbar, #readerControls, #readerMenu, #chapterPanel, #appearancePanel"
+    )) {
+        return;
+    }
+
+    if (document.body.classList.contains("controls-hidden")) {
         showControls();
+    } else {
+        clearTimeout(hideTimer);
+
+        panels.forEach(panel => panel.hidden = true);
+
+        document.body.classList.add("controls-hidden");
     }
 }, { passive: true });
+
 
 document.addEventListener("touchcancel", () => {
     touchMoved = true;
