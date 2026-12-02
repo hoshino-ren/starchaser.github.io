@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Character profile preview — Rhealline Felicity Starchaser.">
+    <title>Rhealline Felicity Starchaser | Starchaser Archives</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* Character profile preview styles */
+        .profile-page { max-width: 1250px; margin: 0 auto; padding: 54px 5% 90px; }
+        .profile-breadcrumb { color: var(--text-secondary); font-size: 10px; font-weight: 700; letter-spacing: 1.2px; margin-bottom: 28px; }
+        .profile-breadcrumb a { color: var(--accent); }
+        .profile-heading { border-bottom: 1px solid var(--border); padding-bottom: 28px; margin-bottom: 30px; }
+        .profile-kicker { color: var(--accent); font-size: 10px; font-weight: 800; letter-spacing: 2px; }
+        .profile-heading h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.12; letter-spacing: -1.3px; margin: 9px 0 8px; }
+        .profile-subtitle { color: var(--text-secondary); font-size: 13px; }
+        .profile-layout { display: grid; grid-template-columns: minmax(260px, 350px) minmax(0, 1fr); gap: 34px; align-items: start; }
+        .profile-card { background: var(--surface); border: 1px solid var(--border); }
+        .portrait-placeholder { min-height: 285px; display: grid; place-items: center; position: relative; overflow: hidden; background: linear-gradient(145deg, var(--accent-light), var(--surface)); border-bottom: 1px solid var(--border); }
+        .portrait-placeholder::before, .portrait-placeholder::after { content: ""; position: absolute; border: 1px solid var(--accent); border-radius: 50%; opacity: .25; }
+        .portrait-placeholder::before { width: 230px; height: 230px; }
+        .portrait-placeholder::after { width: 175px; height: 175px; }
+        .portrait-initial { z-index: 1; color: var(--accent); font-size: 76px; font-weight: 800; letter-spacing: -5px; }
+        .portrait-caption { position: absolute; bottom: 13px; left: 16px; z-index: 2; color: var(--text-secondary); font-size: 9px; font-weight: 700; letter-spacing: 1.3px; }
+        .profile-card-title { padding: 15px 18px; text-align: center; border-bottom: 1px solid var(--border); font-weight: 800; font-size: 13px; }
+        .period-tabs { display: flex; border-bottom: 1px solid var(--border); background: var(--surface); }
+        .period-tab { flex: 1; padding: 13px 10px; background: transparent; border: 0; border-bottom: 2px solid transparent; color: var(--text-secondary); font-size: 10px; font-weight: 800; letter-spacing: .6px; cursor: pointer; }
+        .period-tab:hover { color: var(--accent); }
+        .period-tab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+        .period-content { padding: 18px; }
+        .period-note { margin-bottom: 14px; color: var(--text-secondary); font-size: 10px; line-height: 1.6; }
+        .info-group-title { color: var(--accent); font-size: 9px; font-weight: 800; letter-spacing: 1.4px; padding: 13px 0 7px; border-top: 1px solid var(--border); }
+        .info-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+        .info-table th, .info-table td { padding: 6px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+        .info-table th { width: 39%; color: var(--text-secondary); font-weight: 600; padding-right: 10px; }
+        .info-table td { color: var(--text); overflow-wrap: anywhere; }
+        .profile-article { min-width: 0; }
+        .article-section { margin-bottom: 34px; }
+        .article-section h2 { font-size: 21px; margin-bottom: 12px; padding-bottom: 9px; border-bottom: 1px solid var(--border); }
+        .article-section h3 { font-size: 14px; margin: 20px 0 7px; }
+        .article-section p, .article-section li { color: var(--text-secondary); font-size: 13px; line-height: 1.85; }
+        .article-section ul { padding-left: 19px; margin-top: 7px; }
+        .article-section li { margin: 3px 0; }
+        .article-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 13px 0 0; }
+        .meta-chip { display: inline-block; padding: 5px 9px; background: var(--accent-light); color: var(--accent); font-size: 9px; font-weight: 800; letter-spacing: .5px; }
+        .appearance-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+        .appearance-item { padding: 12px; background: var(--surface); border: 1px solid var(--border); }
+        .appearance-item span { display: block; color: var(--text-secondary); font-size: 9px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; }
+        .appearance-item strong { display: block; margin-top: 4px; font-size: 12px; font-weight: 700; }
+        .period-status { margin: 0 0 18px; padding: 11px 13px; border-left: 3px solid var(--accent); background: var(--surface); color: var(--text-secondary); font-size: 11px; line-height: 1.6; }
+        .site-footer { margin-top: 0; }
+        @media (max-width: 800px) { .profile-layout { grid-template-columns: 1fr; } .profile-card { max-width: 520px; width: 100%; margin: 0 auto; } }
+        @media (max-width: 500px) { .profile-page { padding: 35px 6% 65px; } .portrait-placeholder { min-height: 230px; } .appearance-grid { grid-template-columns: 1fr 1fr; } }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="../index.html" class="brand">
+                <div class="brand-logo">S</div>
+                <div class="brand-text">
+                    <span class="brand-name">STARCHASER</span>
+                    <span class="brand-subtitle">ARCHIVES</span>
+                </div>
+            </a>
+            <nav class="main-nav">
+                <a href="../index.html">Home</a>
+                <a href="../books/index.html">Books</a>
+                <a href="index.html">Characters</a>
+                <a href="../author/index.html">Author</a>
+                <a href="../books/index.html">Publications</a>
+                <a href="../books/index.html">Publications</a>
+                <a href="../books/index.html">Publications</a>
+            </nav>
+            <div class="header-controls">
+                <span class="archive-status"><span class="status-indicator"></span> ARCHIVE ONLINE</span>
+                <button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode">☾ DARK</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="profile-page">
+        <div class="profile-breadcrumb"><a href="../index.html">ARCHIVES</a> / <a href="index.html">CHARACTER DIRECTORY</a> / RHEALLINE</div>
+
+        <header class="profile-heading">
+            <div class="profile-kicker">CHARACTER PROFILE / 001</div>
+            <h1>Rhealline Felicity Starchaser</h1>
+            <p class="profile-subtitle">Main Character · First appearance: <em>Rhealline</em></p>
+            <div class="article-meta">
+                <span class="meta-chip">HARUNIAN</span>
+                <span class="meta-chip">FEMALE</span>
+                <span class="meta-chip">STARFORGER UNIVERSITY</span>
+            </div>
+        </header>
+
+        <div class="profile-layout">
+            <aside class="profile-card" aria-label="Rhealline's information card">
+                <div class="portrait-placeholder">
+                    <div class="portrait-initial">RS</div>
+                    <div class="portrait-caption">PORTRAIT NOT YET ASSIGNED</div>
+                </div>
+                <div class="profile-card-title">PERSONAL INFORMATION</div>
+                <div class="period-tabs" role="tablist" aria-label="Character time period">
+                    <button class="period-tab" id="tab-college" role="tab" aria-selected="true" aria-controls="period-details" data-period="college">COLLEGE LIFE</button>
+                    <button class="period-tab" id="tab-epilogue" role="tab" aria-selected="false" aria-controls="period-details" data-period="epilogue">EPILOGUE</button>
+                </div>
+                <div class="period-content" id="period-details" role="tabpanel" aria-live="polite">
+                    <p class="period-note" id="period-note">Information available during the events of the first book.</p>
+                    <div class="info-group-title">PERSONAL DETAILS</div>
+                    <table class="info-table">
+                        <tr><th>Full name</th><td>Rhealline Felicity Starchaser</td></tr>
+                        <tr><th>Age</th><td id="age-value">18</td></tr>
+                        <tr><th>Date of birth</th><td>2008</td></tr>
+                        <tr><th>Gender</th><td>Female</td></tr>
+                        <tr><th>Nationality</th><td>Harunian</td></tr>
+                        <tr><th>Residence</th><td>Stellar Apartments, Floor 4, Unit S46, Tsukimori District, Hoshinomiya City, Hoshikawa</td></tr>
+                    </table>
+                    <div class="info-group-title">EDUCATION & OCCUPATION</div>
+                    <table class="info-table">
+                        <tr><th>Occupation</th><td id="occupation-value">First-year Psychology student</td></tr>
+                        <tr><th>Education</th><td id="education-value">College undergraduate</td></tr>
+                    </table>
+                    <div class="info-group-title">PHYSICAL CHARACTERISTICS</div>
+                    <table class="info-table">
+                        <tr><th>Height</th><td>169 cm</td></tr>
+                        <tr><th>Weight</th><td>60 kg</td></tr>
+                        <tr><th>Eye color</th><td>Purple</td></tr>
+                        <tr><th>Hair</th><td>Long, straight; black with purple</td></tr>
+                        <tr><th>Skin tone</th><td>Light</td></tr>
+                        <tr><th>Physique</th><td>Slim</td></tr>
+                        <tr><th>Distinguishing feature</th><td>Black rectangular eyeglasses</td></tr>
+                    </table>
+                    <div class="info-group-title">AFFILIATIONS</div>
+                    <table class="info-table">
+                        <tr><th>Family</th><td>Starchaser</td></tr>
+                        <tr><th>Parents</th><td>Felix Starchaser; Rhea Watson-Starchaser</td></tr>
+                        <tr><th>Sibling</th><td>Tokisaki Hoshino</td></tr>
+                        <tr><th>Organizations</th><td>Starchaser Industries; Starforger University</td></tr>
+                    </table>
+                </div>
+            </aside>
+
+            <article class="profile-article">
+                <section class="article-section">
+                    <h2>Overview</h2>
+                    <p>Rhealline Felicity Starchaser is the central character of the Starchaser series. At the beginning of <em>Rhealline</em>, she is an eighteen-year-old first-year Psychology student attending Starforger University in Hoshikawa Prefecture.</p>
+                </section>
+
+                <section class="article-section">
+                    <h2>Appearance</h2>
+                    <p>Rhealline has a slim physique, long straight black hair with purple coloring, and purple eyes. She is commonly distinguished by her black rectangular eyeglasses.</p>
+                    <div class="appearance-grid">
+                        <div class="appearance-item"><span>Height</span><strong>169 cm</strong></div>
+                        <div class="appearance-item"><span>Weight</span><strong>60 kg</strong></div>
+                        <div class="appearance-item"><span>Hair</span><strong>Long, straight, black / purple</strong></div>
+                        <div class="appearance-item"><span>Eyes</span><strong>Purple</strong></div>
+                    </div>
+                </section>
+
+                <section class="article-section">
+                    <h2>Personality</h2>
+                    <p>Rhealline is generally easy-going and adaptable. She is intelligent, takes initiative when necessary, and tends to maintain a stoic demeanor. She dislikes inconveniences and distractions, and values public safety and her friendships.</p>
+                    <h3>Traits and mannerisms</h3>
+                    <ul>
+                        <li>Adaptable, intelligent, and willing to take initiative.</li>
+                        <li>Often appears barely expressive.</li>
+                        <li>Waits approximately five seconds before reacting to food.</li>
+                        <li>Follows the principle of reacting only when necessary.</li>
+                    </ul>
+                </section>
+
+                <section class="article-section">
+                    <h2>Background</h2>
+                    <p>Rhealline belongs to the Starchaser family. Her parents are Felix Starchaser and Rhea Watson-Starchaser. Tokisaki Hoshino is listed as her sibling.</p>
+                    <p>She resides at Stellar Apartments in Tsukimori District, Hoshinomiya City, Hoshikawa Prefecture, Republic of Harunia.</p>
+                </section>
+
+                <section class="article-section">
+                    <h2>Skills and interests</h2>
+                    <h3>Academic and technical interests</h3>
+                    <p>She studies Psychology and has independently studied Computer Science and Engineering. Her stated technical skills include programming, lockpicking, and hacking.</p>
+                    <h3>Combat and equipment</h3>
+                    <p>Her listed capabilities include close-quarters combat, all-range combat, and action prediction. Her recorded equipment includes the SC45CT-S, SC Mk27, bomb drones, and surveillance drones.</p>
+                    <h3>Interests</h3>
+                    <p>Technology, gadgets, weapons, games, and programming.</p>
+                </section>
+
+                <section class="article-section">
+                    <h2>Publication appearances</h2>
+                    <ul>
+                        <li><em>Rhealline</em></li>
+                        <li><em>Drop</em></li>
+                        <li><em>Race Day</em></li>
+                        <li><em>Contract</em></li>
+                        <li><em>Starchaser 2</em></li>
+                        <li><em>Kurohana</em></li>
+                        <li><em>01100100</em></li>
+                    </ul>
+                </section>
+            </article>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-main">
+            <div class="footer-brand">
+                <div class="footer-logo">S</div>
+                <div><h2>STARCHASER ARCHIVES</h2><p>Corporate Information & Documentation</p></div>
+            </div>
+            <div class="footer-column">
+                <h3>DIRECTORY</h3>
+                <a href="../books/index.html">Books</a>
+                <a href="index.html">Characters</a>
+                <a href="../author/index.html">Author</a>
+                <a href="../books/index.html">Publications</a>
+            </div>
+            <div class="footer-column">
+                <h3>RESOURCES</h3>
+                <a href="../characters/index.html">Character Directory</a>
+                <a href="../books/index.html">Publications</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© STARCHASER INDUSTRIES. ALL RIGHTS RESERVED.</span>
+            <span>STARCHASER ARCHIVES</span>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

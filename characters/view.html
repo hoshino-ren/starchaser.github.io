@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Character profile — Starchaser Archives.">
+    <title>Character Profile | Starchaser Archives</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/character-profile.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="site-brand" href="../index.html"><span class="brand-name">Starchaser Archives</span><span class="brand-subtitle">A literary collection</span></a>
+        <nav class="main-nav" id="mainNav">
+            <a href="../index.html">Home</a><a href="../books/index.html">Books</a><a href="index.html">Characters</a><a href="../author/index.html">Author</a>
+            <a href="#" class="feedback-link">Feedback / Questions</a>
+        </nav>
+        <div class="header-actions"><span class="archive-status"><span class="status-dot"></span> ARCHIVE ONLINE</span><button class="theme-toggle" id="themeToggle" aria-label="Switch theme">☾</button><button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button></div>
+    </div>
+</header>
+<main class="profile-page">
+    <div class="profile-breadcrumb"><a href="../index.html">ARCHIVES</a><span>/</span><a href="index.html">CHARACTER DIRECTORY</a><span>/</span><span id="breadcrumb-name">PROFILE</span></div>
+    <header class="profile-heading">
+        <div class="profile-kicker" id="profile-kicker">CHARACTER PROFILE</div>
+        <h1 id="character-name">Loading profile…</h1>
+        <p class="profile-subtitle" id="character-subtitle"></p>
+        <div class="article-meta" id="character-tags"></div>
+    </header>
+    <div class="profile-layout">
+        <aside class="profile-card" aria-label="Character information">
+            <div class="portrait-placeholder" id="portrait"><div class="portrait-initial" id="portrait-initial">?</div><div class="portrait-caption" id="portrait-caption">PORTRAIT NOT YET ASSIGNED</div></div>
+            <div class="profile-card-title">PERSONAL INFORMATION</div>
+            <div class="period-tabs" id="period-tabs" role="tablist" aria-label="Character time period"></div>
+            <div class="period-content" id="period-content" role="tabpanel" aria-live="polite">
+                <p class="period-note" id="period-description"></p>
+                <div id="information-groups"></div>
+            </div>
+        </aside>
+        <article class="profile-article" id="profile-article"><p>Retrieving character information…</p></article>
+    </div>
+</main>
+<footer class="site-footer">
+    <div class="container"><div class="footer-main">
+        <div><a class="site-brand" href="../index.html"><span class="brand-name">Starchaser Archives</span><span class="brand-subtitle">A literary collection</span></a><p class="footer-description">A literary collection by Ren Hoshino. Stories, characters, and publications gathered in one place.</p></div>
+        <div class="footer-links"><a href="../books/index.html">Books</a><a href="index.html">Characters</a><a href="../author/index.html">Author</a><a href="#" class="feedback-link">Feedback / Questions</a></div>
+    </div><div class="footer-bottom"><span>© <span data-current-year></span> Starchaser Archives</span><span>An independent literary collection.</span></div></div>
+</footer>
+<script src="../js/theme.js"></script><script src="../js/main.js"></script><script src="../js/character-profile.js"></script>
+</body>
+</html>

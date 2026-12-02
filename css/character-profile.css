@@ -1,0 +1,323 @@
+/* =========================================
+   CHARACTER PROFILE
+   Uses the existing Starchaser theme variables
+========================================= */
+
+.profile-page {
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 54px 5% 90px;
+}
+
+.profile-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    color: var(--text-secondary);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    margin-bottom: 28px;
+}
+
+.profile-breadcrumb a {
+    color: var(--accent);
+}
+
+.profile-heading {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 28px;
+    margin-bottom: 30px;
+}
+
+.profile-kicker {
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.profile-heading h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1.12;
+    letter-spacing: -1.3px;
+    margin: 9px 0 8px;
+}
+
+.profile-subtitle {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.profile-layout {
+    display: grid;
+    grid-template-columns: minmax(260px, 350px) minmax(0, 1fr);
+    gap: 34px;
+    align-items: start;
+}
+
+.profile-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+.portrait-placeholder {
+    min-height: 285px;
+    display: grid;
+    place-items: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, var(--accent-light), var(--surface));
+    background-position: center;
+    background-size: cover;
+    border-bottom: 1px solid var(--border);
+}
+
+.portrait-placeholder::before,
+.portrait-placeholder::after {
+    content: "";
+    position: absolute;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    opacity: .25;
+}
+
+.portrait-placeholder::before {
+    width: 230px;
+    height: 230px;
+}
+
+.portrait-placeholder::after {
+    width: 175px;
+    height: 175px;
+}
+
+.portrait-placeholder.has-portrait::before,
+.portrait-placeholder.has-portrait::after {
+    display: none;
+}
+
+.portrait-initial {
+    z-index: 1;
+    color: var(--accent);
+    font-size: 76px;
+    font-weight: 800;
+    letter-spacing: -5px;
+}
+
+.portrait-caption {
+    position: absolute;
+    bottom: 13px;
+    left: 16px;
+    z-index: 2;
+    color: var(--text-secondary);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+}
+
+.profile-card-title {
+    padding: 15px 18px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    font-weight: 800;
+    font-size: 13px;
+}
+
+.period-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+}
+
+.period-tab {
+    flex: 1;
+    padding: 13px 10px;
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    color: var(--text-secondary);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .6px;
+    cursor: pointer;
+}
+
+.period-tab:hover {
+    color: var(--accent);
+}
+
+.period-tab[aria-selected="true"] {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+.period-tab:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -3px;
+}
+
+.period-content {
+    padding: 18px;
+}
+
+.period-note {
+    margin-bottom: 14px;
+    color: var(--text-secondary);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.info-group-title {
+    color: var(--accent);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    padding: 13px 0 7px;
+    border-top: 1px solid var(--border);
+}
+
+.info-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+}
+
+.info-table th,
+.info-table td {
+    padding: 6px 0;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border);
+}
+
+.info-table th {
+    width: 39%;
+    color: var(--text-secondary);
+    font-weight: 600;
+    padding-right: 10px;
+}
+
+.info-table td {
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
+
+.profile-article {
+    min-width: 0;
+}
+
+.article-section {
+    margin-bottom: 34px;
+}
+
+.article-section h2 {
+    font-size: 21px;
+    margin-bottom: 12px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--border);
+}
+
+.article-section h3 {
+    font-size: 14px;
+    margin: 20px 0 7px;
+}
+
+.article-section p,
+.article-section li {
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.85;
+}
+
+.article-section p + p {
+    margin-top: 10px;
+}
+
+.article-section ul {
+    padding-left: 19px;
+    margin-top: 7px;
+}
+
+.article-section li {
+    margin: 3px 0;
+}
+
+.article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 13px 0 0;
+}
+
+.meta-chip {
+    display: inline-block;
+    padding: 5px 9px;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .5px;
+}
+
+.appearance-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.appearance-item {
+    padding: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+.appearance-item span {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+}
+
+.appearance-item strong {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.profile-loading,
+.profile-error {
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+@media (max-width: 800px) {
+    .profile-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-card {
+        max-width: 520px;
+        width: 100%;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 500px) {
+    .profile-page {
+        padding: 35px 6% 65px;
+    }
+
+    .portrait-placeholder {
+        min-height: 230px;
+    }
+
+    .appearance-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
