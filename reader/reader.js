@@ -361,14 +361,41 @@ function renderCompletionButton() {
    EMPTY AND INVALID PUBLICATIONS
 -------------------------------- */
 
+
 function showUnavailablePublication(message) {
-    $("bookTitle").textContent = book?.title || "Publication unavailable";
+    $("bookTitle").textContent =
+        book?.title || "Publication unavailable";
+
     chapterTitle.textContent = "";
 
-    chapterContent.textContent = message;
+    // Build the unavailable-publication notice.
+    chapterContent.innerHTML = "";
 
+    const notice = document.createElement("section");
+    notice.className = "reader-unavailable";
+
+    const label = document.createElement("p");
+    label.className = "reader-unavailable-label";
+    label.textContent = "STARCHASER ARCHIVES";
+
+    const heading = document.createElement("h2");
+    heading.textContent = "Reading edition in preparation";
+
+    const explanation = document.createElement("p");
+    explanation.textContent = message;
+
+    const returnLink = document.createElement("a");
+    returnLink.className = "reader-unavailable-link";
+    returnLink.href = getBookPageUrl();
+    returnLink.textContent = "Return to publication details";
+
+    notice.append(label, heading, explanation, returnLink);
+    chapterContent.appendChild(notice);
+
+    // Clear chapter completion content.
     $("chapterEnd").innerHTML = "";
 
+    // Disable chapter navigation.
     $("previousChapter").disabled = true;
     $("nextChapter").disabled = true;
 
@@ -376,6 +403,7 @@ function showUnavailablePublication(message) {
     $("progressText").textContent = "No chapters available";
     $("progressBar").style.width = "0%";
 
+    // Update the chapter index.
     chapterList.innerHTML = "";
 
     const panelMessage = document.createElement("p");
@@ -385,15 +413,6 @@ function showUnavailablePublication(message) {
     $("toolbarContext").hidden = true;
 }
 
-function showReaderError(error) {
-    console.error(error);
-
-    showUnavailablePublication(
-        error.message || "The requested publication is unavailable."
-    );
-
-    document.title = "Reader — Starchaser Archives";
-}
 
 
 /* --------------------------------

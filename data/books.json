@@ -11,6 +11,10 @@
         "synopsis": "Follow the journey of Rhealline, a young Psychology freshman, as she navigates the complexities of her world.",
         "chapters": [
     {
+        "title": "Prologue",
+        "file": "content/rhealline/prologue.md"
+    },
+        {
         "title": "Chapter One",
         "file": "content/rhealline/chapter-01.md"
     },
@@ -29,7 +33,16 @@
         "cover": "",
         "featured": true,
         "synopsis": "A collection of stories that made Rhealline realize the ordinary world around her is not so safe.",
-        "chapters": []
+        "chapters": [
+    {
+        "title": "Chapter One",
+        "file": "content/combat-collections/chapter-01.md"
+    },
+    {
+        "title": "Chapter Two",
+        "file": "content/combat-collections/chapter-02.md"
+    }
+]
     },
     {
         "id": "drop",
@@ -40,7 +53,16 @@
         "cover": "",
         "featured": true,
         "synopsis": "If given the chance, would you drop everything and run?",
-        "chapters": []
+        "chapters": [
+    {
+        "title": "Chapter One",
+        "file": "content/drop/chapter-01.md"
+    },
+    {
+        "title": "Chapter Two",
+        "file": "content/drop/chapter-02.md"
+    }
+]
     },
     {
         "id": "01100100",
