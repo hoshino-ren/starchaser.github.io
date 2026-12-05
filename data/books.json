@@ -11,16 +11,29 @@
         "synopsis": "Follow the journey of Rhealline, a young Psychology freshman, as she navigates the complexities of her world.",
         "chapters": [
     {
-        "title": "Prologue",
-        "file": "content/rhealline/prologue.md"
+        "title": "People Are Strange",
+        "file": "content/rhealline/prologue.md",
+        "type": "prologue"
     },
         {
-        "title": "Chapter One",
-        "file": "content/rhealline/chapter-01.md"
+        "title": "A New Semester",
+        "file": "content/rhealline/chapter-01.md",
+        "type": "chapter"
     },
     {
-        "title": "Chapter Two",
-        "file": "content/rhealline/chapter-02.md"
+        "title": "A New Home",
+        "file": "content/rhealline/chapter-02.md",
+        "type": "chapter"
+    },
+    {
+        "title": "Start Game",
+        "file": "content/rhealline/chapter-03.md",
+        "type": "chapter"
+    },
+    {
+        "title": "First Impressions",
+        "file": "content/rhealline/chapter-04.md",
+        "type": "chapter"
     }
 ]
     },
