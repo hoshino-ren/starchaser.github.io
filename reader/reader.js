@@ -78,6 +78,29 @@ async function loadPublicationData() {
     document.title = `${book.title} — Starchaser Archives`;
 }
 
+function getChapterLabel(index) {
+    const chapter = book.chapters[index];
+    const type = (chapter.type || "chapter").toLowerCase();
+
+    if (type === "prologue") {
+        return "Prologue";
+    }
+
+    if (type === "epilogue") {
+        return "Epilogue";
+    }
+
+    if (type === "chapter") {
+        const chapterNumber = book.chapters
+            .slice(0, index + 1)
+            .filter(item => (item.type || "chapter").toLowerCase() === "chapter")
+            .length;
+
+        return `Chapter ${chapterNumber}`;
+    }
+
+    return chapter.title || `Section ${index + 1}`;
+}
 
 /* --------------------------------
    READING PROGRESS
@@ -145,7 +168,7 @@ async function loadChapter(index, restoreScroll = 0) {
     updateToolbarContext();
 
     $("chapterIndicator").textContent =
-        `Chapter ${index + 1} of ${book.chapters.length}`;
+    `${getChapterLabel(index)} (${index + 1} of ${book.chapters.length})`;
 
     chapterContent.innerHTML = "<p>Loading chapter...</p>";
     $("chapterEnd").innerHTML = "";
@@ -234,11 +257,13 @@ function updateNavigation() {
 
     $("progressBar").style.width = `${progress}%`;
 
+    const chapterLabel = getChapterLabel(currentChapter);
+
     $("progressText").textContent =
-        `Chapter ${currentChapter + 1} of ${total}`;
+        `${chapterLabel} (${currentChapter + 1} of ${total})`;
 
     $("chapterIndicator").textContent =
-        `Chapter ${currentChapter + 1} of ${total}`;
+        `${chapterLabel} (${currentChapter + 1} of ${total})`;
 }
 
 function renderChapterList() {
@@ -254,8 +279,12 @@ function renderChapterList() {
     book.chapters.forEach((chapter, index) => {
         const button = document.createElement("button");
 
+        const chapterLabel = getChapterLabel(index);
+
         button.textContent =
-            `${String(index + 1).padStart(2, "0")} — ${chapter.title}`;
+            chapter.title.toLowerCase() === chapterLabel.toLowerCase()
+                ? chapterLabel
+                : `${chapterLabel} — ${chapter.title}`;
 
         if (index === currentChapter) {
             button.classList.add("active");
